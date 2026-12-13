@@ -1,0 +1,26 @@
+{
+  "programming": [
+    {"name": "freeCodeCamp", "desc": "Free interactive courses and long-form tutorials", "url": "https://www.freecodecamp.org/news/search/?query={q}"},
+    {"name": "GeeksforGeeks", "desc": "Concepts, examples and practice problems", "url": "https://www.geeksforgeeks.org/search/?q={q}"},
+    {"name": "MDN Web Docs", "desc": "Reference for web technologies", "url": "https://developer.mozilla.org/en-US/search?q={q}"},
+    {"name": "Roadmap.sh", "desc": "Step-by-step learning paths", "url": "https://roadmap.sh/"}
+  ],
+  "science": [
+    {"name": "Khan Academy", "desc": "Free lessons with practice", "url": "https://www.khanacademy.org/search?page_search_query={q}"},
+    {"name": "MIT OpenCourseWare", "desc": "University course materials", "url": "https://ocw.mit.edu/search/?q={q}"},
+    {"name": "NPTEL", "desc": "IIT and IISc video courses", "url": "https://nptel.ac.in/course.html"},
+    {"name": "Wikipedia", "desc": "Quick overview and references", "url": "https://en.wikipedia.org/w/index.php?search={q}"}
+  ],
+  "engineering": [
+    {"name": "NPTEL", "desc": "IIT and IISc video courses", "url": "https://nptel.ac.in/course.html"},
+    {"name": "MIT OpenCourseWare", "desc": "University course materials", "url": "https://ocw.mit.edu/search/?q={q}"},
+    {"name": "All About Circuits", "desc": "Electronics and electrical textbooks", "url": "https://www.allaboutcircuits.com/search/?q={q}"},
+    {"name": "GeeksforGeeks", "desc": "Computer science concepts", "url": "https://www.geeksforgeeks.org/search/?q={q}"}
+  ],
+  "general": [
+    {"name": "Khan Academy", "desc": "Free lessons with practice", "url": "https://www.khanacademy.org/search?page_search_query={q}"},
+    {"name": "Coursera", "desc": "University courses, many free to audit", "url": "https://www.coursera.org/search?query={q}"},
+    {"name": "Wikipedia", "desc": "Quick overview and references", "url": "https://en.wikipedia.org/w/index.php?search={q}"},
+    {"name": "Google Scholar", "desc": "Papers and academic sources", "url": "https://scholar.google.com/scholar?q={q}"}
+  ]
+}
