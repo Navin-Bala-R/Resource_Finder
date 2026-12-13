@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resource Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Learn it from the best sources.</h1>
+  <p>Type a subject, or upload a photo of notes, a syllabus or a PDF.</p>
+  <form id="form">
+    <input id="text" type="text" placeholder="e.g. DC machines, binary trees, photosynthesis" autocomplete="off">
+    <label class="file" for="file"><span id="fileName">Upload file</span></label>
+    <input id="file" type="file" accept="image/png,image/jpeg,image/webp,application/pdf,text/plain" hidden>
+    <fieldset class="languages">
+      <legend>Language preferences <span>(choose 2–5)</span></legend>
+      <div class="language-options">
+        <label><input type="checkbox" name="languages" value="English"> English</label>
+        <label><input type="checkbox" name="languages" value="Hindi"> Hindi</label>
+        <label><input type="checkbox" name="languages" value="Bengali"> Bengali</label>
+        <label><input type="checkbox" name="languages" value="Tamil"> Tamil</label>
+        <label><input type="checkbox" name="languages" value="Telugu"> Telugu</label>
+        <label><input type="checkbox" name="languages" value="Marathi"> Marathi</label>
+        <label><input type="checkbox" name="languages" value="Gujarati"> Gujarati</label>
+        <label><input type="checkbox" name="languages" value="Kannada"> Kannada</label>
+        <label><input type="checkbox" name="languages" value="Malayalam"> Malayalam</label>
+        <label><input type="checkbox" name="languages" value="Spanish"> Spanish</label>
+        <label><input type="checkbox" name="languages" value="French"> French</label>
+        <label><input type="checkbox" name="languages" value="German"> German</label>
+      </div>
+    </fieldset>
+    <button id="go" type="submit">Find resources</button>
+  </form>
+  <p id="status" role="status"></p>
+</header>
+<main id="results" hidden>
+  <section>
+    <h2 id="subject"></h2>
+    <p id="level"></p>
+  </section>
+  <section><h3>Best videos</h3><div id="videos" class="grid"></div></section>
+  <section><h3>Topic by topic</h3><div id="topics"></div></section>
+  <section><h3>Books by language</h3><div id="books"></div></section>
+  <section><h3>Notes by language</h3><div id="notes"></div></section>
+  <section><h3>Trusted sites</h3><ul id="sites"></ul></section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
