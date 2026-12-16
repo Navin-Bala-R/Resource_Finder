@@ -1,6 +1,10 @@
 flask
 gunicorn
 requests
+httpx
 python-dotenv
-google-genai
+google-genai>=3.9.0
 supabase
+python-docx
+python-pptx
+openpyxl

@@ -1,26 +1,47 @@
 {
   "programming": [
     {"name": "freeCodeCamp", "desc": "Free interactive courses and long-form tutorials", "url": "https://www.freecodecamp.org/news/search/?query={q}"},
-    {"name": "GeeksforGeeks", "desc": "Concepts, examples and practice problems", "url": "https://www.geeksforgeeks.org/search/?q={q}"},
-    {"name": "MDN Web Docs", "desc": "Reference for web technologies", "url": "https://developer.mozilla.org/en-US/search?q={q}"},
-    {"name": "Roadmap.sh", "desc": "Step-by-step learning paths", "url": "https://roadmap.sh/"}
+    {"name": "GeeksforGeeks", "desc": "Concepts, code examples, and practice problems", "url": "https://www.geeksforgeeks.org/search/?q={q}"},
+    {"name": "MDN Web Docs", "desc": "Authoritative reference for web technologies", "url": "https://developer.mozilla.org/en-US/search?q={q}"},
+    {"name": "Roadmap.sh", "desc": "Step-by-step developer learning paths", "url": "https://roadmap.sh/"},
+    {"name": "W3Schools", "desc": "Interactive examples and quick syntax references", "url": "https://www.w3schools.com/"},
+    {"name": "Stack Overflow", "desc": "Community Q&A and debugging discussions", "url": "https://stackoverflow.com/search?q={q}"}
   ],
   "science": [
-    {"name": "Khan Academy", "desc": "Free lessons with practice", "url": "https://www.khanacademy.org/search?page_search_query={q}"},
-    {"name": "MIT OpenCourseWare", "desc": "University course materials", "url": "https://ocw.mit.edu/search/?q={q}"},
-    {"name": "NPTEL", "desc": "IIT and IISc video courses", "url": "https://nptel.ac.in/course.html"},
-    {"name": "Wikipedia", "desc": "Quick overview and references", "url": "https://en.wikipedia.org/w/index.php?search={q}"}
+    {"name": "Khan Academy", "desc": "Free structured lessons with practice exercises", "url": "https://www.khanacademy.org/search?page_search_query={q}"},
+    {"name": "MIT OpenCourseWare", "desc": "University lecture notes, exams, and assignments", "url": "https://ocw.mit.edu/search/?q={q}"},
+    {"name": "NPTEL", "desc": "IIT and IISc video courses and transcripts", "url": "https://nptel.ac.in/course.html"},
+    {"name": "LibreTexts", "desc": "Open-access peer-reviewed textbooks and notes", "url": "https://chem.libretexts.org/Special:Search?query={q}"},
+    {"name": "PhET Simulations", "desc": "Interactive science and physics simulations", "url": "https://phet.colorado.edu/en/simulations/filter?subjects=physics,chemistry,biology"},
+    {"name": "Wikipedia", "desc": "Comprehensive topic overview and citations", "url": "https://en.wikipedia.org/w/index.php?search={q}"}
   ],
   "engineering": [
-    {"name": "NPTEL", "desc": "IIT and IISc video courses", "url": "https://nptel.ac.in/course.html"},
-    {"name": "MIT OpenCourseWare", "desc": "University course materials", "url": "https://ocw.mit.edu/search/?q={q}"},
-    {"name": "All About Circuits", "desc": "Electronics and electrical textbooks", "url": "https://www.allaboutcircuits.com/search/?q={q}"},
-    {"name": "GeeksforGeeks", "desc": "Computer science concepts", "url": "https://www.geeksforgeeks.org/search/?q={q}"}
+    {"name": "NPTEL", "desc": "IIT and IISc engineering courses and lecture PDFs", "url": "https://nptel.ac.in/course.html"},
+    {"name": "MIT OpenCourseWare", "desc": "University engineering courses and problem sets", "url": "https://ocw.mit.edu/search/?q={q}"},
+    {"name": "All About Circuits", "desc": "Electronics and electrical engineering textbooks", "url": "https://www.allaboutcircuits.com/search/?q={q}"},
+    {"name": "Electronics Tutorials", "desc": "Clear circuit theory, diagrams, and formulas", "url": "https://www.electronics-tutorials.ws/?s={q}"},
+    {"name": "GeeksforGeeks", "desc": "CS and core engineering concepts", "url": "https://www.geeksforgeeks.org/search/?q={q}"},
+    {"name": "Engineering LibreTexts", "desc": "Open engineering textbooks and worked examples", "url": "https://eng.libretexts.org/Special:Search?query={q}"}
+  ],
+  "mathematics": [
+    {"name": "Paul's Online Math Notes", "desc": "Detailed algebra, calculus, and differential equations notes", "url": "https://tutorial.math.lamar.edu/"},
+    {"name": "Khan Academy", "desc": "Step-by-step math lessons and mastery quizzes", "url": "https://www.khanacademy.org/search?page_search_query={q}"},
+    {"name": "Brilliant", "desc": "Interactive problem solving in math and logic", "url": "https://brilliant.org/"},
+    {"name": "MIT OpenCourseWare", "desc": "University math lectures and problem sets", "url": "https://ocw.mit.edu/search/?q={q}"},
+    {"name": "Wolfram MathWorld", "desc": "Rigorous mathematical definitions and theorems", "url": "https://mathworld.wolfram.com/search/?query={q}"}
+  ],
+  "business": [
+    {"name": "Investopedia", "desc": "Clear finance, economics, and accounting guides", "url": "https://www.investopedia.com/search?q={q}"},
+    {"name": "Khan Academy Economics", "desc": "Micro and macroeconomics video series", "url": "https://www.khanacademy.org/search?page_search_query={q}"},
+    {"name": "Corporate Finance Institute", "desc": "Practical finance templates and study articles", "url": "https://corporatefinanceinstitute.com/?s={q}"},
+    {"name": "CORE Econ", "desc": "Free interactive economics textbooks", "url": "https://www.core-econ.org/"}
   ],
   "general": [
-    {"name": "Khan Academy", "desc": "Free lessons with practice", "url": "https://www.khanacademy.org/search?page_search_query={q}"},
+    {"name": "Khan Academy", "desc": "Free lessons with interactive practice", "url": "https://www.khanacademy.org/search?page_search_query={q}"},
     {"name": "Coursera", "desc": "University courses, many free to audit", "url": "https://www.coursera.org/search?query={q}"},
-    {"name": "Wikipedia", "desc": "Quick overview and references", "url": "https://en.wikipedia.org/w/index.php?search={q}"},
-    {"name": "Google Scholar", "desc": "Papers and academic sources", "url": "https://scholar.google.com/scholar?q={q}"}
+    {"name": "edX", "desc": "University-level courses from global institutions", "url": "https://www.edx.org/search?q={q}"},
+    {"name": "Wikipedia", "desc": "Quick overview and academic references", "url": "https://en.wikipedia.org/w/index.php?search={q}"},
+    {"name": "Google Scholar", "desc": "Research papers and academic literature", "url": "https://scholar.google.com/scholar?q={q}"},
+    {"name": "OpenStax", "desc": "Free peer-reviewed college textbooks", "url": "https://openstax.org/subjects"}
   ]
 }
