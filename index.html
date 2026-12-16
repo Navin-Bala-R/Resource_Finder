@@ -1,53 +1,391 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resource Finder</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyMATE · Resource Finder &amp; AI Tutor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<header>
-  <h1>Learn it from the best sources.</h1>
-  <p>Type a subject, or upload a photo of notes, a syllabus or a PDF.</p>
-  <form id="form">
-    <input id="text" type="text" placeholder="e.g. DC machines, binary trees, photosynthesis" autocomplete="off">
-    <label class="file" for="file"><span id="fileName">Upload file</span></label>
-    <input id="file" type="file" accept="image/png,image/jpeg,image/webp,application/pdf,text/plain" hidden>
-    <fieldset class="languages">
-      <legend>Language preferences <span>(choose 2–5)</span></legend>
-      <div class="language-options">
-        <label><input type="checkbox" name="languages" value="English"> English</label>
-        <label><input type="checkbox" name="languages" value="Hindi"> Hindi</label>
-        <label><input type="checkbox" name="languages" value="Bengali"> Bengali</label>
-        <label><input type="checkbox" name="languages" value="Tamil"> Tamil</label>
-        <label><input type="checkbox" name="languages" value="Telugu"> Telugu</label>
-        <label><input type="checkbox" name="languages" value="Marathi"> Marathi</label>
-        <label><input type="checkbox" name="languages" value="Gujarati"> Gujarati</label>
-        <label><input type="checkbox" name="languages" value="Kannada"> Kannada</label>
-        <label><input type="checkbox" name="languages" value="Malayalam"> Malayalam</label>
-        <label><input type="checkbox" name="languages" value="Spanish"> Spanish</label>
-        <label><input type="checkbox" name="languages" value="French"> French</label>
-        <label><input type="checkbox" name="languages" value="German"> German</label>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="StudyMATE Resource Finder Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="m9 9.5 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>StudyMATE</strong>
+          <small>Resource Finder &amp; AI Tutor</small>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" class="nav-btn ai-nav-btn" id="openAiTopBtn" aria-haspopup="dialog" aria-controls="aiDrawer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          <span>AI Tutor</span>
+        </button>
+
+        <button type="button" class="nav-btn" id="openHistoryBtn" aria-haspopup="dialog" aria-controls="historyDrawer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>History</span>
+        </button>
+
+        <button type="button" class="nav-btn" id="openSavedBtn" aria-haspopup="dialog" aria-controls="savedDrawer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span>Study Kit</span>
+          <span class="badge-count" id="savedCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
       </div>
-    </fieldset>
-    <button id="go" type="submit">Find resources</button>
-  </form>
-  <p id="status" role="status"></p>
-</header>
-<main id="results" hidden>
-  <section>
-    <h2 id="subject"></h2>
-    <p id="level"></p>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-eyebrow">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>AI-Curated Learning Studio · Videos, Books, Notes, Quizzes &amp; Tutor Bot</span>
+    </div>
+    <h1>Learn anything from the <span class="highlight">sharpest sources</span>.</h1>
+    <p class="hero-subtitle">Enter a topic or upload notes, a syllabus, or a PDF. Get topic-by-topic study guides, videos, books, notes, practice links, quick mastery tests, and a 24/7 AI problem-solving tutor.</p>
+
+    <div class="quick-prompts" aria-label="Example topics">
+      <span class="prompts-label">Try:</span>
+      <button type="button" class="prompt-chip" data-query="Binary Trees and Graph Algorithms">Binary Trees</button>
+      <button type="button" class="prompt-chip" data-query="DC Machines and Transformers">DC Machines</button>
+      <button type="button" class="prompt-chip" data-query="Thermodynamics Laws & Entropy">Thermodynamics</button>
+      <button type="button" class="prompt-chip" data-query="Cellular Respiration & Photosynthesis">Photosynthesis</button>
+      <button type="button" class="prompt-chip" data-query="Macroeconomics Monetary Policy">Macroeconomics</button>
+    </div>
+
+    <section class="search-studio" aria-label="Resource search">
+      <form id="form" novalidate>
+        <div class="input-row">
+          <div class="text-input-wrap">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="text" type="text" placeholder="Type a subject, concept, or paste syllabus text..." autocomplete="off" aria-label="Subject or topic">
+            <button type="button" class="clear-text-btn" id="clearTextBtn" aria-label="Clear search text" hidden>&times;</button>
+          </div>
+
+          <button id="go" type="submit" class="primary-cta">
+            <span class="btn-label">Find resources</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload up to 10 notes, images, PDFs, or Office files, each up to 25 MB">
+          <input id="file" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,.txt,.md,.csv,.tsv,.docx,.pptx,.xlsx" multiple hidden>
+          <div class="dropzone-empty" id="dropzoneEmpty">
+            <div class="drop-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            </div>
+            <div>
+              <strong>Drop notes, photos, or documents</strong>
+              <span class="drop-sub">or <span class="browse-link">browse files</span> · up to 10 files, 25 MB each · copy files and press Ctrl+V</span>
+            </div>
+          </div>
+          <div class="dropzone-preview" id="dropzonePreview" hidden>
+            <img id="fileThumb" src="" alt="Uploaded preview" hidden>
+            <div class="file-badge-icon" id="fileBadgeIcon" hidden>DOC</div>
+            <div class="file-meta">
+              <strong id="fileName">document.pdf</strong>
+              <small id="fileSize"></small>
+              <small id="fileNames"></small>
+            </div>
+            <button type="button" class="remove-file-btn" id="removeFileBtn" aria-label="Remove uploaded file">Remove</button>
+          </div>
+        </div>
+
+        <fieldset class="languages">
+          <div class="languages-header">
+            <legend>
+              <span>Language preferences</span>
+              <span class="lang-counter" id="langCounter" data-state="valid">Any number · optional</span>
+            </legend>
+            <div class="lang-presets">
+              <button type="button" class="preset-btn" data-preset="English">EN</button>
+              <button type="button" class="preset-btn" data-preset="English,Hindi">EN + HI</button>
+              <button type="button" class="preset-btn" id="selectAllLangsBtn">Select All</button>
+              <button type="button" class="preset-btn" id="clearLangsBtn">Clear</button>
+            </div>
+          </div>
+
+          <div class="language-options" id="languageOptions">
+            <label class="lang-chip"><input type="checkbox" name="languages" value="English"><span>English</span></label>
+            <label class="lang-chip"><input type="checkbox" name="languages" value="Hindi"><span>Hindi</span></label>
+            <label class="lang-chip"><input type="checkbox" name="languages" value="Bengali"><span>Bengali</span></label>
+            <label class="lang-chip"><input type="checkbox" name="languages" value="Tamil"><span>Tamil</span></label>
+            <label class="lang-chip"><input type="checkbox" name="languages" value="Telugu"><span>Telugu</span></label>
+            <label class="lang-chip"><input type="checkbox" name="languages" value="Marathi"><span>Marathi</span></label>
+            <label class="lang-chip"><input type="checkbox" name="languages" value="Gujarati"><span>Gujarati</span></label>
+            <label class="lang-chip"><input type="checkbox" name="languages" value="Kannada"><span>Kannada</span></label>
+            <label class="lang-chip"><input type="checkbox" name="languages" value="Malayalam"><span>Malayalam</span></label>
+            <label class="lang-chip"><input type="checkbox" name="languages" value="Spanish"><span>Spanish</span></label>
+            <label class="lang-chip"><input type="checkbox" name="languages" value="French"><span>French</span></label>
+            <label class="lang-chip"><input type="checkbox" name="languages" value="German"><span>German</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div id="status" role="status" aria-live="polite"></div>
+    </section>
+  </header>
+
+  <section class="loading-shell" id="loadingShell" hidden aria-live="polite" aria-label="Loading resources">
+    <div class="progress-steps">
+      <div class="step-item active" data-step="0"><span class="step-dot"></span><span>Mapping topics &amp; key concepts</span></div>
+      <div class="step-item" data-step="1"><span class="step-dot"></span><span>Scoring top video lectures</span></div>
+      <div class="step-item" data-step="2"><span class="step-dot"></span><span>Gathering notes, books &amp; practice</span></div>
+    </div>
+    <div class="skeleton-grid">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
   </section>
-  <section><h3>Best videos</h3><div id="videos" class="grid"></div></section>
-  <section><h3>Topic by topic</h3><div id="topics"></div></section>
-  <section><h3>Books by language</h3><div id="books"></div></section>
-  <section><h3>Notes by language</h3><div id="notes"></div></section>
-  <section><h3>Trusted sites</h3><ul id="sites"></ul></section>
-</main>
-<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+  <main id="results" hidden>
+    <section class="summary-banner">
+      <div class="summary-main">
+        <div class="summary-badges">
+          <span class="level-badge" id="levelBadge"></span>
+          <div class="summary-langs" id="summaryLangs"></div>
+        </div>
+        <h2 id="subject"></h2>
+        <p class="subject-overview" id="subjectOverview"></p>
+        <div class="study-progress-wrap" id="studyProgressWrap">
+          <div class="study-progress-head">
+            <span>Topic Checklist Progress</span>
+            <span id="studyProgressText">0 / 0 mastered</span>
+          </div>
+          <div class="study-progress-bar"><div class="study-progress-fill" id="studyProgressFill"></div></div>
+        </div>
+      </div>
+      <div class="summary-actions">
+        <button type="button" class="secondary-btn" id="askSubjectAiBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          <span>Ask AI Tutor</span>
+        </button>
+        <button type="button" class="secondary-btn" id="exportPlanBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>Copy Study Plan</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="results-toolbar">
+      <div class="tabs" role="tablist" aria-label="Resource categories">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="all">All</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="topics">Topics <span class="tab-count" id="countTopics">0</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="videos">Videos <span class="tab-count" id="countVideos">0</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="books">Books <span class="tab-count" id="countBooks">0</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="notes">Notes <span class="tab-count" id="countNotes">0</span></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="sites">Trusted Sites <span class="tab-count" id="countSites">0</span></button>
+      </div>
+
+      <div class="filter-controls">
+        <label class="sort-control" for="videoSort">
+          <span>Sort videos</span>
+          <select id="videoSort">
+            <option value="score">Engagement Score</option>
+            <option value="views">Most Viewed</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <section class="result-section" data-section="topics">
+      <div class="section-head">
+        <div>
+          <h3>Topic-by-Topic Learning Roadmap</h3>
+          <p>Each topic includes key concepts, tutorials, notes, books, practice links, an AI tutor shortcut, and a quick mastery test when checked complete.</p>
+        </div>
+        <button type="button" class="ghost-btn" id="toggleAllTopicsBtn">Collapse all</button>
+      </div>
+      <div id="topics" class="topics-stack"></div>
+    </section>
+
+    <section class="result-section" data-section="videos">
+      <div class="section-head">
+        <div>
+          <h3>Top Video Tutorials</h3>
+          <p>Ranked by view-to-like engagement score. Click Preview to watch inline.</p>
+        </div>
+      </div>
+      <div id="videos" class="video-grid"></div>
+    </section>
+
+    <section class="result-section" data-section="books">
+      <div class="section-head">
+        <div>
+          <h3>Books by Language</h3>
+          <p>Curated Google Books, Open Library &amp; Internet Archive textbooks per topic.</p>
+        </div>
+        <div class="lang-filter-pills" id="booksLangFilter"></div>
+      </div>
+      <div id="books" class="lang-groups"></div>
+    </section>
+
+    <section class="result-section" data-section="notes">
+      <div class="section-head">
+        <div>
+          <h3>Study Notes, Slides &amp; Papers</h3>
+          <p>Downloadable PDF notes, lecture decks, and academic references by language.</p>
+        </div>
+        <div class="lang-filter-pills" id="notesLangFilter"></div>
+      </div>
+      <div id="notes" class="lang-groups"></div>
+    </section>
+
+    <section class="result-section" data-section="sites">
+      <div class="section-head">
+        <div>
+          <h3>Trusted Reference Sites</h3>
+          <p>Vetted educational platforms pre-searched for this subject.</p>
+        </div>
+      </div>
+      <div id="sites" class="sites-grid"></div>
+    </section>
+  </main>
+
+  <!-- Floating AI Study Tutor Launcher -->
+  <button type="button" class="ai-fab" id="aiFab" aria-label="Open StudyMATE AI Tutor">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+    <span>Ask AI Tutor</span>
+  </button>
+
+  <!-- Video Preview Modal -->
+  <div class="modal-backdrop" id="videoModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalVideoTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-channel" id="modalVideoChannel"></span>
+          <h3 id="modalVideoTitle"></h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeVideoModal" aria-label="Close video preview">&times;</button>
+      </div>
+      <div class="modal-video-frame">
+        <iframe id="modalIframe" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="modal-footer">
+        <span class="modal-stats" id="modalVideoStats"></span>
+        <div class="modal-footer-actions">
+          <button type="button" class="secondary-btn" id="modalBookmarkBtn">Save to Study Kit</button>
+          <a id="modalYoutubeLink" href="#" target="_blank" rel="noopener" class="primary-cta">Open on YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic Quick Test Modal -->
+  <div class="modal-backdrop" id="quizModal" hidden role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+    <div class="modal-dialog quiz-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-channel" id="quizModalBadge">TOPIC MASTERY CHECK</span>
+          <h3 id="quizModalTitle">Quick Test</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeQuizModal" aria-label="Close topic quiz">&times;</button>
+      </div>
+      <div class="quiz-body" id="quizBody"></div>
+    </div>
+  </div>
+
+  <!-- AI Study Tutor Drawer -->
+  <div class="drawer-backdrop" id="aiDrawerBackdrop" hidden></div>
+  <aside class="drawer ai-drawer" id="aiDrawer" role="dialog" aria-modal="true" aria-labelledby="aiDrawerTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3 id="aiDrawerTitle">StudyMATE AI Tutor</h3>
+        <p id="aiContextLabel">Ask any question or upload a problem to solve</p>
+      </div>
+      <div class="ai-header-actions">
+        <button type="button" class="ghost-btn" id="clearChatBtn" title="Reset conversation">New chat</button>
+        <button type="button" class="icon-btn" id="closeAiDrawer" aria-label="Close AI Tutor">&times;</button>
+      </div>
+    </div>
+
+    <div class="ai-quick-chips" id="aiQuickChips">
+      <button type="button" class="ai-chip" data-prompt="Explain this topic simply with an analogy.">Explain simply</button>
+      <button type="button" class="ai-chip" data-prompt="Walk me through a solved numerical/coding example step by step.">Solved example</button>
+      <button type="button" class="ai-chip" data-prompt="List the key formulas, rules, or common mistakes to avoid.">Key formulas &amp; traps</button>
+    </div>
+
+    <div class="ai-messages" id="aiMessages"></div>
+
+    <form class="ai-composer" id="aiForm">
+      <div class="ai-attach-preview" id="aiAttachPreview" hidden>
+        <span id="aiAttachName"></span>
+        <button type="button" class="ghost-btn" id="aiRemoveAttachBtn">&times;</button>
+      </div>
+      <div class="ai-input-row">
+        <label class="icon-btn ai-attach-btn" for="aiFileInput" title="Attach up to 10 files, 25 MB each">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </label>
+        <input id="aiFileInput" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,.txt,.md,.csv,.tsv,.docx,.pptx,.xlsx" multiple hidden>
+        <textarea id="aiInput" rows="2" placeholder="Ask a question, paste homework, or press Ctrl+V to attach a copied file..."></textarea>
+        <button type="submit" class="primary-cta ai-send-btn" id="aiSendBtn">Send</button>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Study Kit (Saved Bookmarks) Drawer -->
+  <div class="drawer-backdrop" id="savedDrawerBackdrop" hidden></div>
+  <aside class="drawer" id="savedDrawer" role="dialog" aria-modal="true" aria-labelledby="savedDrawerTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3 id="savedDrawerTitle">My Study Kit</h3>
+        <p>Saved videos, books, notes, and sites</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeSavedDrawer" aria-label="Close Study Kit">&times;</button>
+    </div>
+    <div class="drawer-body" id="savedList"></div>
+    <div class="drawer-footer">
+      <button type="button" class="secondary-btn" id="copySavedBtn">Copy all links</button>
+      <button type="button" class="ghost-btn danger-text" id="clearSavedBtn">Clear all</button>
+    </div>
+  </aside>
+
+  <!-- Recent History Drawer -->
+  <div class="drawer-backdrop" id="historyDrawerBackdrop" hidden></div>
+  <aside class="drawer" id="historyDrawer" role="dialog" aria-modal="true" aria-labelledby="historyDrawerTitle" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3 id="historyDrawerTitle">History</h3>
+        <p>Reopen a tutor chat or previous subject</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeHistoryDrawer" aria-label="Close History">&times;</button>
+    </div>
+    <div class="drawer-body" id="historyList"></div>
+  </aside>
+
+  <div class="modal-backdrop image-viewer" id="imageViewer" hidden role="dialog" aria-modal="true" aria-labelledby="imageViewerTitle">
+    <div class="image-viewer-dialog">
+      <div class="image-viewer-header">
+        <h3 id="imageViewerTitle">Generated visual</h3>
+        <button type="button" class="icon-btn" id="imageViewerClose" aria-label="Close enlarged image">&times;</button>
+      </div>
+      <img id="imageViewerImage" src="" alt="">
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
